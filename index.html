@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shalom Panelbeaters & Spraypainting | Bloemfontein's 5-Star Auto Body Specialists</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .font-display { font-family: 'Orbitron', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-33.333%); }
+        }
+        .animate-marquee { display: flex; width: max-content; animation: marquee 30s linear infinite; will-change: transform; }
+        .animate-marquee-fast { display: flex; width: max-content; animation: marquee 20s linear infinite; will-change: transform; }
+        .animate-marquee:hover, .animate-marquee-fast:hover { animation-play-state: paused; }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        
+        .animate-pulse-slow { animation: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1.05); } 50% { opacity: 0.8; transform: scale(1); } }
+        
+        .animate-bounce-slow { animation: bounce 3s infinite; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.2.4",
+    "react-dom/client": "https://esm.sh/react-dom@19.2.4/client",
+    "htm": "https://esm.sh/htm@3.1.1",
+    "lucide-react": "https://esm.sh/lucide-react@0.475.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-900 text-slate-100">
+    <div id="root"></div>
+
+    <script type="module">
+        import React from 'react';
+        import ReactDOM from 'react-dom/client';
+        import htm from 'htm';
+        import { 
+            Shield, Menu, X, Phone, Zap, Droplets, Wrench, ShieldCheck, 
+            Star, History, Image, ArrowRight, CheckCircle2, Quote, 
+            Mail, MapPin, Send, MessageCircle, Camera, Facebook, Instagram, Linkedin 
+        } from 'lucide-react';
+
+        const html = htm.bind(React.createElement);
+
+        // --- COMPONENTS ---
+
+        const Header = () => {
+            const [isScrolled, setIsScrolled] = React.useState(false);
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+            const [activeDropdown, setActiveDropdown] = React.useState(null);
+
+            React.useEffect(() => {
+                const handleScroll = () => setIsScrolled(window.scrollY > 20);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const navItems = [
+                { 
+                    label: 'Services', href: '#services',
+                    content: html`
+                        <div className="grid grid-cols-2 gap-6 w-[500px]">
+                            <div className="space-y-4">
+                                <div className="flex items-start gap-3">
+                                    <${Zap} className="w-5 h-5 text-blue-500 mt-1" />
+                                    <div>
+                                        <p className="font-bold text-white text-sm">Structural Repairs</p>
+                                        <p className="text-xs text-slate-400">Chassis straightening to safety standards.</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <${Droplets} className="w-5 h-5 text-blue-500 mt-1" />
+                                    <div>
+                                        <p className="font-bold text-white text-sm">Spray Painting</p>
+                                        <p className="text-xs text-slate-400">Factory-grade dust-free finishes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="space-y-4">
+                                <div className="flex items-start gap-3">
+                                    <${Wrench} className="w-5 h-5 text-blue-500 mt-1" />
+                                    <div>
+                                        <p className="font-bold text-white text-sm">Dent Removal</p>
+                                        <p className="text-xs text-slate-400">PDR for hail and minor dings.</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <${ShieldCheck} className="w-5 h-5 text-blue-500 mt-1" />
+                                    <div>
+                                        <p className="font-bold text-white text-sm">Polishing & Buffing</p>
+                                        <p className="text-xs text-slate-400">Showroom restoration finishes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`
+                },
+                { 
+                    label: 'About', href: '#about',
+                    content: html`
+                        <div className="w-[300px] space-y-4">
+                            <div className="flex items-center gap-3">
+                                <${History} className="w-5 h-5 text-blue-500" />
+                                <p className="text-sm text-slate-300">Serving Bloemfontein for <span className="text-white font-bold">15+ Years</span></p>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <${Star} className="w-5 h-5 text-yellow-500" />
+                                <p className="text-sm text-slate-300">5-Star Rated Auto Body Shop</p>
+                            </div>
+                            <hr className="border-slate-800" />
+                            <p className="text-xs text-slate-500 italic leading-relaxed">
+                                "Treating every vehicle as if it were our own, from our shop in Oos-Einde."
+                            </p>
+                        </div>`
+                },
+                { 
+                    label: 'Proof', href: '#gallery',
+                    content: html`
+                        <div className="w-[320px] space-y-4">
+                            <div className="flex items-center gap-3">
+                                <${Image} className="w-5 h-5 text-blue-500" />
+                                <p className="text-sm text-white font-bold uppercase tracking-wider">Before & After Gallery</p>
+                            </div>
+                            <ul className="space-y-2">
+                                <li className="text-xs text-slate-400 flex items-center gap-2"><${ArrowRight} className="w-3 h-3 text-blue-500" /> 100% Color Matching</li>
+                                <li className="text-xs text-slate-400 flex items-center gap-2"><${ArrowRight} className="w-3 h-3 text-blue-500" /> Structural Restoration</li>
+                                <li className="text-xs text-slate-400 flex items-center gap-2"><${ArrowRight} className="w-3 h-3 text-blue-500" /> Manufacturer Standards</li>
+                            </ul>
+                            <div className="bg-blue-600/10 p-3 rounded-xl border border-blue-600/20 text-xs text-blue-400">
+                                Drag the interactive slider to see our real results!
+                            </div>
+                        </div>`
+                }
+            ];
+
+            return html`
+                <header className=${`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-900/95 backdrop-blur-md shadow-lg py-3' : 'bg-transparent py-6'}`}>
+                    <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
+                        <div className="flex items-center gap-2 group cursor-pointer" onClick=${() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+                            <div className="p-2 bg-blue-600 rounded-lg group-hover:bg-blue-500 transition-colors">
+                                <${Shield} className="w-6 h-6 text-white" />
+                            </div>
+                            <div>
+                                <h1 className="text-xl md:text-2xl font-display tracking-wider text-white">SHALOM</h1>
+                                <p className="text-[10px] tracking-widest text-blue-400 font-semibold -mt-1">PANELBEATERS</p>
+                            </div>
+                        </div>
+
+                        <nav className="hidden md:flex items-center gap-8">
+                            ${navItems.map((item) => html`
+                                <div 
+                                    key=${item.label} 
+                                    className="relative group py-2"
+                                    onMouseEnter=${() => setActiveDropdown(item.label)}
+                                    onMouseLeave=${() => setActiveDropdown(null)}
+                                >
+                                    <a href=${item.href} className="text-sm font-medium text-slate-300 hover:text-white transition-colors relative">
+                                        ${item.label}
+                                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all group-hover:w-full"></span>
+                                    </a>
+                                    ${activeDropdown === item.label && html`
+                                        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 p-6 bg-slate-900 border border-slate-700 shadow-2xl rounded-2xl animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-none group-hover:pointer-events-auto">
+                                            <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-slate-900 border-t border-l border-slate-700 rotate-45"></div>
+                                            ${item.content}
+                                        </div>
+                                    `}
+                                </div>
+                            `)}
+                            <a href="#contact" className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold rounded-full transition-all flex items-center gap-2 shadow-lg shadow-blue-600/20 active:scale-95">
+                                <${Phone} className="w-4 h-4" /> GET A QUOTE
+                            </a>
+                        </nav>
+
+                        <button onClick=${() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden p-2 text-white">
+                            <${isMobileMenuOpen ? X : Menu} />
+                        </button>
+                    </div>
+
+                    ${isMobileMenuOpen && html`
+                        <div className="md:hidden absolute top-full left-0 right-0 bg-slate-800 border-t border-slate-700 p-6 flex flex-col gap-4 animate-in slide-in-from-top duration-300">
+                            <a href="#services" onClick=${() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-white flex items-center gap-3"><${Zap} className="w-5 h-5 text-blue-500" /> Services</a>
+                            <a href="#about" onClick=${() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-white flex items-center gap-3"><${Star} className="w-5 h-5 text-blue-500" /> About</a>
+                            <a href="#gallery" onClick=${() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-white flex items-center gap-3"><${Image} className="w-5 h-5 text-blue-500" /> Proof</a>
+                            <a href="#contact" onClick=${() => setIsMobileMenuOpen(false)} className="w-full py-4 bg-blue-600 text-center text-white font-bold rounded-xl mt-4">GET A QUOTE</a>
+                        </div>
+                    `}
+                </header>`;
+        };
+
+        const Hero = () => {
+            const [isModalOpen, setIsModalOpen] = React.useState(false);
+            const servicesSummary = [
+                { icon: html`<${Zap} className="w-6 h-6" />`, title: "Structural Repairs", desc: "Chassis straightening to safety standards." },
+                { icon: html`<${Droplets} className="w-6 h-6" />`, title: "Spray Painting", desc: "Factory-grade dust-free finishes." },
+                { icon: html`<${Wrench} className="w-6 h-6" />`, title: "Dent Removal", desc: "PDR for hail and minor dings." },
+                { icon: html`<${ShieldCheck} className="w-6 h-6" />`, title: "Polishing & Buffing", desc: "Showroom restoration finishes." }
+            ];
+
+            return html`
+                <section className="relative h-screen min-h-[700px] flex items-center overflow-hidden">
+                    <div className="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&q=80&w=2000" className="w-full h-full object-cover scale-105 animate-pulse-slow" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/80 to-transparent"></div>
+                    </div>
+                    <div className="container mx-auto px-4 md:px-6 relative z-10">
+                        <div className="max-w-3xl">
+                            <h2 className="text-5xl md:text-7xl font-display text-white leading-tight mb-6 animate-fade-in-up">Precision You <br /><span className="text-blue-500">Can Trust.</span></h2>
+                            <p className="text-lg md:text-xl text-slate-300 mb-10 max-w-xl animate-fade-in-up delay-100">Bloemfontein's premier destination for high-end auto body restoration, factory-grade spray painting, and precision structural repairs.</p>
+                            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up delay-200">
+                                <a href="#contact" className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all transform hover:scale-105">BOOK AN ESTIMATE <${ArrowRight} className="w-5 h-5" /></a>
+                                <button onClick=${() => setIsModalOpen(true)} className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl backdrop-blur-sm border border-white/10 flex items-center justify-center gap-2 transition-all">OUR SERVICES</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${isModalOpen && html`
+                        <div className="fixed inset-0 z-[200] flex items-center justify-center px-4">
+                            <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onClick=${() => setIsModalOpen(false)}></div>
+                            <div className="relative bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-[2rem] p-8 md:p-12 shadow-2xl animate-in zoom-in-95 duration-200">
+                                <button onClick=${() => setIsModalOpen(false)} className="absolute top-6 right-6 p-2 text-slate-400 hover:text-white transition-colors"><${X} className="w-6 h-6" /></button>
+                                <h3 className="text-blue-500 font-bold tracking-widest text-sm uppercase mb-2">Service Overview</h3>
+                                <h2 className="text-3xl font-display text-white mb-8">Master Auto Body Solutions</h2>
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    ${servicesSummary.map((s, i) => html`
+                                        <div key=${i} className="flex flex-col gap-3 p-5 bg-slate-800/50 rounded-2xl border border-slate-700/50 group hover:border-blue-500/50 transition-all">
+                                            <div className="flex gap-4">
+                                                <div className="text-blue-500 shrink-0">${s.icon}</div>
+                                                <div>
+                                                    <h4 className="font-bold text-white mb-1">${s.title}</h4>
+                                                    <p className="text-sm text-slate-400 leading-relaxed">${s.desc}</p>
+                                                </div>
+                                            </div>
+                                            <a href="#contact" onClick=${() => setIsModalOpen(false)} className="text-[10px] font-black text-blue-500 uppercase tracking-widest mt-2 group-hover:text-white transition-colors">
+                                                Enquire for ${s.title.split(' ')[0]} &rarr;
+                                            </a>
+                                        </div>
+                                    `)}
+                                </div>
+                                <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-slate-800">
+                                    <p className="text-slate-400 text-sm italic">"Factory standards. Every time."</p>
+                                    <a href="#services" onClick=${() => setIsModalOpen(false)} className="text-blue-500 font-bold flex items-center gap-2 hover:text-blue-400">View Detailed Services <${ArrowRight} className="w-4 h-4" /></a>
+                                </div>
+                            </div>
+                        </div>
+                    `}
+
+                    <div className="absolute bottom-10 left-0 right-0 z-10 hidden md:block">
+                        <div className="container mx-auto px-6 flex items-center gap-12 text-slate-500 border-l border-blue-600/50 ml-6 pl-12 py-2">
+                            <div><p className="text-xs font-bold uppercase tracking-widest text-slate-500">Location</p><p className="text-white">Oos-Einde, Bloemfontein</p></div>
+                            <div><p className="text-xs font-bold uppercase tracking-widest text-slate-500">Expertise</p><p className="text-white">Luxury & Structural Specialists</p></div>
+                            <div><p className="text-xs font-bold uppercase tracking-widest text-slate-500">Insurer Approved</p><p className="text-white">All Major SA Providers</p></div>
+                        </div>
+                    </div>
+                </section>`;
+        };
+
+        const Services = () => {
+            const services = [
+                { icon: html`<${Zap} className="w-10 h-10" />`, title: "Major Structural Repairs", description: "Professional chassis straightening and structural restoration to original manufacturer safety standards using advanced measuring systems.", image: "https://www.cleanfleetautobody.com/wp-content/uploads/2019/09/CFBA1.jpg" },
+                { icon: html`<${Droplets} className="w-10 h-10" />`, title: "Precision Spray Painting", description: "Expert color matching and factory-grade finishes using a dust-free spray booth and high-quality European clear coats.", image: "https://panelbeatersdirectory.co.za/uploads/IMG_1957.JPG" },
+                { icon: html`<${Wrench} className="w-10 h-10" />`, title: "Paintless Dent Removal", description: "Quick and affordable removal of hail damage and minor dings without affecting the original paint or vehicle value.", image: "https://beardeddentguy.com/wp-content/uploads/before-after9.jpg" },
+                { icon: html`<${ShieldCheck} className="w-10 h-10" />`, title: "Polishing & Buffing", description: "Professional surface restoration to remove micro-scratches and oxidation, returning the vehicle to a showroom shine.", image: "https://www.optimasolution.co.uk/wp-content/uploads/body-fillers-block.jpg" }
+            ];
+            const marqueeItems = [...services, ...services, ...services];
+
+            return html`
+                <section id="services" className="py-24 bg-slate-900 overflow-hidden">
+                    <div className="container mx-auto px-4 md:px-6 mb-16 text-center">
+                        <h3 className="text-blue-500 font-bold tracking-widest text-sm uppercase mb-4">Master Craftsmanship</h3>
+                        <h2 className="text-4xl md:text-5xl font-display text-white">Our Core Services</h2>
+                    </div>
+                    <div className="relative">
+                        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-slate-900 to-transparent z-10 pointer-events-none"></div>
+                        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-900 to-transparent z-10 pointer-events-none"></div>
+                        <div className="animate-marquee">
+                            ${marqueeItems.map((service, index) => html`
+                                <div key=${index} className="w-[320px] md:w-[450px] flex-shrink-0 px-4">
+                                    <div className="group relative h-[520px] overflow-hidden rounded-[2.5rem] border border-slate-700/50 transition-all duration-500 hover:border-blue-500/50">
+                                        <div className="absolute inset-0 z-0">
+                                            <img src=${service.image} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent"></div>
+                                        </div>
+                                        <div className="relative z-10 h-full p-10 flex flex-col justify-end">
+                                            <div className="mb-6 text-blue-500 transition-transform duration-300 group-hover:-translate-y-2">${service.icon}</div>
+                                            <h4 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-400 transition-colors">${service.title}</h4>
+                                            <p className="text-slate-300 leading-relaxed text-sm mb-8 line-clamp-3 group-hover:line-clamp-none transition-all duration-300">${service.description}</p>
+                                            <div className="pt-6 border-t border-slate-700/50">
+                                                <a href="#contact" className="px-6 py-3 bg-blue-600/10 hover:bg-blue-600 text-blue-400 hover:text-white rounded-xl text-xs font-bold uppercase tracking-widest transition-all inline-block shadow-lg">
+                                                    Enquire Now
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>`)}
+                        </div>
+                    </div>
+                </section>`;
+        };
+
+        const BeforeAfter = () => {
+            const [sliderPos, setSliderPos] = React.useState(50);
+            const containerRef = React.useRef(null);
+            const handleMove = (clientX) => {
+                if (!containerRef.current) return;
+                const rect = containerRef.current.getBoundingClientRect();
+                const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+                setSliderPos((x / rect.width) * 100);
+            };
+            const compositeImageUrl = "https://www.cleanfleetautobody.com/wp-content/uploads/2019/09/CFBA2.jpg";
+            return html`
+                <section id="gallery" className="py-24 bg-slate-950">
+                    <div className="container mx-auto px-4 md:px-6">
+                        <div className="grid lg:grid-cols-2 gap-16 items-center">
+                            <div>
+                                <h3 className="text-blue-500 font-bold tracking-widest text-sm uppercase mb-4">The Proof</h3>
+                                <h2 className="text-4xl md:text-5xl font-display text-white mb-8">Before & After Restoration</h2>
+                                <p className="text-lg text-slate-400 mb-8">We don't just fix cars; we restore them to perfection. Drag the slider to see how we handle severe structural damage and return it to factory standards.</p>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="p-4 bg-slate-800 rounded-2xl border border-slate-700"><p className="text-3xl font-display text-white">100%</p><p className="text-sm text-slate-400">Color Match Accuracy</p></div>
+                                    <div className="p-4 bg-slate-800 rounded-2xl border border-slate-700"><p className="text-3xl font-display text-white">ISO</p><p className="text-sm text-slate-400">Standard Equipment</p></div>
+                                </div>
+                            </div>
+                            <div ref=${containerRef} className="relative h-[400px] md:h-[500px] w-full rounded-3xl overflow-hidden cursor-ew-resize select-none border-4 border-slate-800 shadow-2xl" onMouseMove=${(e) => handleMove(e.clientX)} onTouchMove=${(e) => handleMove(e.touches[0].clientX)}>
+                                <div className="absolute inset-0 overflow-hidden"><img src=${compositeImageUrl} className="w-full h-full object-cover scale-[1.5] object-[85%_center]" /><div className="absolute bottom-6 right-6 bg-blue-600 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-white shadow-lg z-30">AFTER</div></div>
+                                <div className="absolute inset-0 z-10 overflow-hidden" style=${{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}><img src=${compositeImageUrl} className="w-full h-full object-cover scale-[1.5] object-[15%_center]" /><div className="absolute bottom-6 left-6 bg-slate-800 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-white shadow-lg">BEFORE</div></div>
+                                <div className="absolute top-0 bottom-0 z-20 w-1 bg-white flex items-center justify-center" style=${{ left: `${sliderPos}%` }}><div className="w-10 h-10 rounded-full bg-blue-600 border-4 border-white shadow-xl flex items-center justify-center"><div className="flex gap-1"><div className="w-0.5 h-3 bg-white/50"></div><div className="w-0.5 h-3 bg-white"></div><div className="w-0.5 h-3 bg-white/50"></div></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>`;
+        };
+
+        const About = () => html`
+            <section id="about" className="py-24 bg-slate-900 relative overflow-hidden">
+                <div className="container mx-auto px-4 md:px-6 relative z-10">
+                    <div className="flex flex-col lg:flex-row gap-16 items-center">
+                        <div className="lg:w-1/2">
+                            <div className="relative">
+                                <img src="https://www.swansmashrepairs.com.au/wp-content/uploads/2023/09/car-Panel-Beater.jpeg" className="rounded-3xl shadow-2xl w-full h-[500px] object-cover" />
+                                <div className="absolute -bottom-8 -right-8 bg-blue-600 p-8 rounded-2xl shadow-xl hidden md:block"><p className="text-4xl font-display text-white">15+</p><p className="text-white font-bold opacity-80">Years of Mastery</p></div>
+                            </div>
+                        </div>
+                        <div className="lg:w-1/2">
+                            <h3 className="text-blue-500 font-bold tracking-widest text-sm uppercase mb-4">A Legacy of Perfection</h3>
+                            <h2 className="text-4xl md:text-5xl font-display text-white mb-6">Bloemfontein's Trusted Auto Body Shop</h2>
+                            <p className="text-lg text-slate-300 mb-6">At Shalom Panelbeaters & Spraypainting, we believe that "good enough" isn't an option. For years, we have served the Bloemfontein community with a simple philosophy: treat every vehicle as if it were our own.</p>
+                            <ul className="space-y-4 mb-10">
+                                ${["5-Star Track Record: Rated highest in the Free State.", "Surgical Attention to Detail: From bolt to final polish.", "Hassle-Free Experience: Full insurance facilitation.", "Manufacturer Standards: Strict adherence to safety protocols."].map((item, i) => html`<li key=${i} className="flex items-center gap-3 text-white"><${CheckCircle2} className="w-6 h-6 text-blue-500 flex-shrink-0" /><span>${item}</span></li>`)}
+                            </ul>
+                            <div className="p-6 bg-slate-800 rounded-2xl border-l-4 border-blue-500 italic text-slate-300">"Precision is not just a standard for us; it's our identity."</div>
+                        </div>
+                    </div>
+                </div>
+            </section>`;
+
+        const Insurance = () => html`
+            <section className="py-16 bg-slate-900 border-y border-slate-800">
+                <div className="container mx-auto px-4 md:px-6">
+                    <p className="text-center text-slate-500 font-bold uppercase tracking-widest text-xs mb-10">We Work With All Major South African Insurers</p>
+                    <div className="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:opacity-100 transition-opacity hover:grayscale-0">
+                        ${["SANTAM", "OUTSURANCE", "OLD MUTUAL", "DISCOVERY", "MUA", "BRYTE"].map(name => html`<div key=${name} className="text-white font-black text-2xl tracking-tighter">${name}</div>`)}
+                    </div>
+                </div>
+            </section>`;
+
+        const Testimonials = () => {
+            const testimonials = [
+                { name: "Johan van Wyk", role: "BMW Owner", comment: "Absolutely impeccable service. They restored my car after a major front-end collision. You literally cannot tell it was ever damaged.", rating: 5 },
+                { name: "Sarah Mokoena", role: "VW Golf Owner", comment: "The team at Shalom were incredibly helpful with my insurance claim. They handled everything and the work was finished ahead of schedule.", rating: 5 },
+                { name: "David Smith", role: "Mercedes C-Class", comment: "Best panelbeaters in Bloemfontein by far. Professional, clean workshop, and friendly staff. My car looks better than the day I bought it.", rating: 5 },
+                { name: "Pieter Coetzee", role: "Toyota Hilux Owner", comment: "Excellent structural work on my bakkie. The team knows exactly what they are doing. 5-star quality!", rating: 5 }
+            ];
+            const marqueeTestimonials = [...testimonials, ...testimonials, ...testimonials];
+
+            return html`
+                <section className="py-24 bg-slate-950 overflow-hidden">
+                    <div className="container mx-auto px-4 md:px-6 mb-16 text-center">
+                        <div className="flex flex-col items-center gap-2 mb-6">
+                            <div className="flex text-yellow-500">${[...Array(5)].map((_, i) => html`<${Star} key=${i} className="w-5 h-5 fill-current" />`)}</div>
+                            <h3 className="text-blue-500 font-bold tracking-widest text-sm uppercase">Bloemfontein's 5-Star Rated Auto Body Specialists</h3>
+                        </div>
+                        <h2 className="text-4xl md:text-5xl font-display text-white">Wall of Trust</h2>
+                    </div>
+                    <div className="relative">
+                        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none"></div>
+                        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none"></div>
+                        <div className="animate-marquee-fast">
+                            ${marqueeTestimonials.map((t, i) => html`
+                                <div key=${i} className="w-[350px] md:w-[450px] flex-shrink-0 px-4">
+                                    <div className="relative h-full p-10 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden group">
+                                        <${Quote} className="absolute top-6 right-6 w-12 h-12 text-blue-500/10 group-hover:text-blue-500/20 transition-colors" />
+                                        <div className="flex text-yellow-500 mb-6">${[...Array(t.rating)].map((_, star) => html`<${Star} key=${star} className="w-4 h-4 fill-current" />`)}</div>
+                                        <p className="text-slate-300 text-lg mb-8 relative z-10">"${t.comment}"</p>
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white text-lg">${t.name.charAt(0)}</div>
+                                            <div><h4 className="font-bold text-white">${t.name}</h4><p className="text-slate-500 text-sm">${t.role}</p></div>
+                                        </div>
+                                    </div>
+                                </div>`)}
+                        </div>
+                    </div>
+                </section>`;
+        };
+
+        const Contact = () => html`
+            <section id="contact" className="py-24 bg-slate-900">
+                <div className="container mx-auto px-4 md:px-6">
+                    <div className="bg-slate-800 rounded-[3rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-slate-700">
+                        <div className="lg:w-1/2 p-10 md:p-16 flex flex-col justify-between bg-gradient-to-br from-slate-800 to-slate-900">
+                            <div>
+                                <h2 className="text-4xl font-display text-white mb-6">Let's Restore Your Vehicle</h2>
+                                <p className="text-slate-400 text-lg mb-10">Contact our expert team in Oos-Einde for a precision estimate or to schedule your structural repairs.</p>
+                                <div className="space-y-8">
+                                    <div className="flex items-center gap-5 cursor-pointer group"><div className="p-4 bg-blue-600/10 rounded-2xl text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all"><${Phone} className="w-6 h-6" /></div><div><p className="text-slate-500 text-sm font-bold uppercase">Call Us</p><p className="text-white text-xl font-medium">+27 51 000 0000</p></div></div>
+                                    <div className="flex items-center gap-5 cursor-pointer group"><div className="p-4 bg-blue-600/10 rounded-2xl text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all"><${Mail} className="w-6 h-6" /></div><div><p className="text-slate-500 text-sm font-bold uppercase">Email Us</p><p className="text-white text-xl font-medium">info@shalompanel.co.za</p></div></div>
+                                    <div className="flex items-center gap-5 cursor-pointer group"><div className="p-4 bg-blue-600/10 rounded-2xl text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all"><${MapPin} className="w-6 h-6" /></div><div><p className="text-slate-500 text-sm font-bold uppercase">Visit Our Shop</p><p className="text-white text-lg font-medium">123 Industrial Rd, Oos-Einde, Bloemfontein</p></div></div>
+                                </div>
+                            </div>
+                            <div className="mt-16 h-64 rounded-3xl overflow-hidden grayscale contrast-125 border border-slate-700">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114631.57946914619!2d26.12642205566406!3d-29.13110255312499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e8ee1c1f7b0e1e9%3A0x6a1f1b1f1b1f1b1f!2sBloemfontein!5e0!3m2!1sen!2sza!4v1620000000000!5m2!1sen!2sza" width="100%" height="100%" style=${{ border: 0 }} allowFullScreen loading="lazy"></iframe>
+                            </div>
+                        </div>
+                        <div className="lg:w-1/2 p-10 md:p-16 bg-slate-900/50">
+                            <form className="space-y-6" onSubmit=${(e) => e.preventDefault()}>
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <div><label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Your Name</label><input type="text" className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="John Doe" /></div>
+                                    <div><label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Phone Number</label><input type="tel" className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="+27 00 000 0000" /></div>
+                                </div>
+                                <div><label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Vehicle Make & Model</label><input type="text" className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="e.g. BMW 3 Series 2022" /></div>
+                                <div><label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Type of Repair</label><select className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white appearance-none focus:outline-none focus:border-blue-500 transition-colors"><option>Structural Damage</option><option>Spray Painting</option><option>Dent Removal (PDR)</option><option>Polish & Buffing</option><option>Other</option></select></div>
+                                <div><label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Message (Optional)</label><textarea rows="4" className="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="Describe the damage..."></textarea></div>
+                                <button type="submit" className="w-full py-5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-blue-600/20">SEND REQUEST <${Send} className="w-5 h-5" /></button>
+                                <p className="text-center text-slate-500 text-sm">We'll get back to you within 2 business hours.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>`;
+
+        const WhatsAppButton = () => {
+            const [showTooltip, setShowTooltip] = React.useState(true);
+            return html`
+                <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-3">
+                    ${showTooltip && html`
+                        <div className="relative bg-white text-slate-900 p-4 rounded-2xl shadow-2xl max-w-[200px] mb-2 animate-bounce-slow">
+                            <button onClick=${() => setShowTooltip(false)} className="absolute -top-2 -right-2 bg-slate-900 text-white p-1 rounded-full hover:bg-slate-700 transition-colors"><${X} className="w-3 h-3" /></button>
+                            <div className="flex items-center gap-2 mb-2 text-blue-600"><${Camera} className="w-4 h-4" /><span className="text-xs font-bold uppercase tracking-tighter">Snap & Send</span></div>
+                            <p className="text-xs font-medium">WhatsApp 3 photos of damage for a fast estimate!</p>
+                            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white rotate-45"></div>
+                        </div>`}
+                    <a href="https://wa.me/27000000000" target="_blank" className="group relative flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 transition-transform duration-300">
+                        <${MessageCircle} className="w-8 h-8 fill-current" />
+                        <span className="absolute right-full mr-4 bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-slate-700">WHATSAPP US</span>
+                    </a>
+                </div>`;
+        };
+
+        const Footer = () => html`
+            <footer className="bg-slate-950 pt-20 pb-10 border-t border-slate-900">
+                <div className="container mx-auto px-4 md:px-6">
+                    <div className="grid md:grid-cols-4 gap-12 mb-16">
+                        <div className="col-span-1">
+                            <div className="flex items-center gap-2 mb-6"><div className="p-2 bg-blue-600 rounded-lg"><${Shield} className="w-6 h-6 text-white" /></div><div><h1 className="text-xl font-display text-white">SHALOM</h1><p className="text-[10px] text-blue-400 font-semibold -mt-1">PANELBEATERS</p></div></div>
+                            <p className="text-slate-500 leading-relaxed mb-6">Premium auto body specialists since 2009. Dedicated to factory-standard repairs and superior customer service in Bloemfontein.</p>
+                            <div className="flex gap-4">
+                                <a href="#" className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white hover:bg-blue-600 transition-all"><${Facebook} /></a>
+                                <a href="#" className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white hover:bg-blue-600 transition-all"><${Instagram} /></a>
+                                <a href="#" className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white hover:bg-blue-600 transition-all"><${Linkedin} /></a>
+                            </div>
+                        </div>
+                        <div><h4 className="text-white font-bold mb-6 uppercase tracking-widest text-xs">Quick Links</h4><ul className="space-y-4 text-slate-500"><li><a href="#services" className="hover:text-blue-500 transition-colors">Our Services</a></li><li><a href="#gallery" className="hover:text-blue-500 transition-colors">Before & After</a></li><li><a href="#about" className="hover:text-blue-500 transition-colors">Our Story</a></li><li><a href="#contact" className="hover:text-blue-500 transition-colors">Get an Estimate</a></li></ul></div>
+                        <div><h4 className="text-white font-bold mb-6 uppercase tracking-widest text-xs">Business Hours</h4><ul className="space-y-4 text-slate-500"><li className="flex justify-between"><span>Mon - Thu:</span> <span className="text-slate-300">07:30 - 17:00</span></li><li className="flex justify-between"><span>Friday:</span> <span className="text-slate-300">07:30 - 15:30</span></li><li className="flex justify-between"><span>Sat - Sun:</span> <span className="text-blue-500 font-bold uppercase text-[10px] tracking-widest mt-1">Closed</span></li></ul></div>
+                        <div><h4 className="text-white font-bold mb-6 uppercase tracking-widest text-xs">Newsletter</h4><form className="flex gap-2" onSubmit=${(e) => e.preventDefault()}><input type="email" placeholder="Email Address" className="bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-sm w-full focus:outline-none focus:border-blue-500" /><button type="submit" className="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-500"><${Send} className="w-4 h-4" /></button></form></div>
+                    </div>
+                    <div className="pt-10 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-600 text-sm"><p>© ${new Date().getFullYear()} Shalom Panelbeaters. All Rights Reserved.</p><div className="flex gap-8 text-xs font-bold uppercase tracking-widest"><a href="#contact" className="hover:text-slate-400">Privacy Policy</a><a href="#contact" className="hover:text-slate-400">Terms of Service</a></div></div>
+                </div>
+            </footer>`;
+
+        const App = () => html`
+            <div className="min-h-screen bg-slate-900">
+                <${Header} />
+                <main>
+                    <${Hero} />
+                    <${Services} />
+                    <${BeforeAfter} />
+                    <${About} />
+                    <${Insurance} />
+                    <${Testimonials} />
+                    <${Contact} />
+                </main>
+                <${Footer} />
+                <${WhatsAppButton} />
+            </div>`;
+
+        const rootElement = document.getElementById('root');
+        ReactDOM.createRoot(rootElement).render(html`<${App} />`);
+    </script>
+</body>
+</html>
